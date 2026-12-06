@@ -1,0 +1,12 @@
+{
+  "geode": "v6.1.0",
+  "gd": {
+    "win": "2.2091"
+  },
+  "id": "kynora.dashwrapped",
+  "name": "DashWrapped",
+  "version": "v0.1.0",
+  "developer": "Kyn0ra",
+  "description": "Your Geometry Dash journey, wrapped into one recap.",
+  "tags": ["offline", "utility", "interface", "enhancement"]
+}
