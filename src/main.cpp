@@ -43,7 +43,7 @@ namespace {
             hash ^= c;
             hash *= 1099511628211ull;
         }
-        return "level-attempts-" + std::to_string(layer->m_level->m_levelID.value()) + "-" + std::to_string(hash);
+        return "level-attempts-" + std::to_string(static_cast<int>(layer->m_level->m_levelID)) + "-" + std::to_string(hash);
     }
 
     void registerAttempt(PlayLayer* layer) {
@@ -162,13 +162,13 @@ class $modify(DashWrappedMenuLayer, MenuLayer) {
 };
 
 class $modify(DashWrappedPlayLayer, PlayLayer) {
-    bool init(GJGameLevel* level, bool dontCreateObjects) {
+    bool init(GJGameLevel* level, bool useReplay, bool dontCreateObjects) {
         g_runSeconds = 0.f;
         g_saveAccumulator = 0.f;
         g_deathCounted = false;
         g_completedThisRun = false;
 
-        if (!PlayLayer::init(level, dontCreateObjects)) return false;
+        if (!PlayLayer::init(level, useReplay, dontCreateObjects)) return false;
 
         registerAttempt(this);
         return true;
