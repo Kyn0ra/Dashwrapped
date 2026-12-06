@@ -1,0 +1,41 @@
+name: Build LevelLint
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "LevelLint/**"
+      - ".github/workflows/build-levellint.yml"
+  pull_request:
+    paths:
+      - "LevelLint/**"
+      - ".github/workflows/build-levellint.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    name: Windows x64
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build LevelLint
+        id: build
+        uses: geode-sdk/build-geode-mod@main
+        with:
+          path: LevelLint
+          sdk: given
+          target: Win64
+          build-config: RelWithDebInfo
+
+      - name: Upload .geode artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: LevelLint-Windows
+          path: ${{ steps.build.outputs.build-output }}
+          if-no-files-found: error
+          retention-days: 30
