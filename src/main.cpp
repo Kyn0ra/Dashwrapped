@@ -166,8 +166,8 @@ class $modify(DashWrappedPlayLayer, PlayLayer) {
         return true;
     }
 
-    void update(float dt) {
-        PlayLayer::update(dt);
+    void postUpdate(float dt) {
+        PlayLayer::postUpdate(dt);
 
         if (dt <= 0.f) return;
 
