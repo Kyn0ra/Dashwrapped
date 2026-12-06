@@ -43,7 +43,7 @@ namespace {
 
         mod()->setSavedValue<int>(kAttempts, mod()->getSavedValue<int>(kAttempts, 0) + 1);
 
-        auto key = levelAttemptsKey(layer->m_level->m_levelID);
+        auto key = levelAttemptsKey(layer->m_level->m_levelID.value());
         auto count = mod()->getSavedValue<int>(key, 0) + 1;
         mod()->setSavedValue<int>(key, count);
 
@@ -174,7 +174,7 @@ class $modify(DashWrappedPlayLayer, PlayLayer) {
         g_runSeconds += dt;
         g_saveAccumulator += dt;
 
-        auto percent = this->getCurrentPercent();
+        auto percent = this->getCurrentPercentInt();
         auto best = mod()->getSavedValue<int>(kBestProgress, 0);
         if (percent > best) {
             mod()->setSavedValue<int>(kBestProgress, percent);
