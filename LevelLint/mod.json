@@ -1,0 +1,10 @@
+{
+  "geode": "6.1.0",
+  "gd": { "win": "2.2091" },
+  "id": "kynora.levellint",
+  "name": "LevelLint",
+  "version": "v0.1.0",
+  "developer": "Kyn0ra",
+  "description": "A quick editor sanity-check for duplicate objects and level size.",
+  "tags": ["editor", "utility"]
+}
