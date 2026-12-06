@@ -3,6 +3,7 @@
 #include <Geode/modify/PlayLayer.hpp>
 
 #include <algorithm>
+#include <cstdint>
 #include <sstream>
 #include <string>
 
@@ -28,8 +29,14 @@ namespace {
         return Mod::get();
     }
 
-    std::string levelAttemptsKey(int levelID) {
-        return "level-attempts-" + std::to_string(levelID);
+    std::string levelAttemptsKey(PlayLayer* layer) {
+        auto name = currentLevelName(layer);
+        std::uint64_t hash = 14695981039346656037ull;
+        for (unsigned char c : name) {
+            hash ^= c;
+            hash *= 1099511628211ull;
+        }
+        return "level-attempts-" + std::to_string(layer->m_level->m_levelID.value()) + "-" + std::to_string(hash);
     }
 
     std::string currentLevelName(PlayLayer* layer) {
@@ -43,7 +50,7 @@ namespace {
 
         mod()->setSavedValue<int>(kAttempts, mod()->getSavedValue<int>(kAttempts, 0) + 1);
 
-        auto key = levelAttemptsKey(layer->m_level->m_levelID.value());
+        auto key = levelAttemptsKey(layer);
         auto count = mod()->getSavedValue<int>(key, 0) + 1;
         mod()->setSavedValue<int>(key, count);
 
