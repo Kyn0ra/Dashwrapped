@@ -5,6 +5,6 @@
   "name": "LevelLint",
   "version": "v0.1.0",
   "developer": "Kyn0ra",
-  "description": "A quick editor sanity-check for duplicate objects and level size.",
+  "description": "A quick editor sanity-check for exact duplicate objects.",
   "tags": ["editor", "utility"]
 }
