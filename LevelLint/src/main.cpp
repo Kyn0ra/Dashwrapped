@@ -1,5 +1,6 @@
 #include <Geode/Geode.hpp>
 #include <Geode/binding/LevelEditorLayer.hpp>
+#include <Geode/binding/GameObject.hpp>
 #include <Geode/modify/EditorPauseLayer.hpp>
 
 #include <cmath>
@@ -30,7 +31,7 @@ namespace {
         std::map<int, int> idCounts;
 
         for (unsigned int i = 0; i < objects->count(); ++i) {
-            auto object = typeinfo_cast<GameObject*>(objects->objectAtIndex(i));
+            auto object = static_cast<GameObject*>(objects->objectAtIndex(i));
             if (!object) continue;
 
             ++validObjects;
